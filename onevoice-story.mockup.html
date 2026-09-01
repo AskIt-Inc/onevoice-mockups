@@ -4,24 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>SPECULATIVE — Community story | oneVoice</title>
+<title>Community story | oneVoice</title>
 <script>
 /* ===========================================================================
-   ⚠ SPECULATIVE — NOT APPROVED WORK, NOT IN THE REVIEW INDEX
+   ✅ APPROVED 2026-09-02 — both open decisions answered by the client.
 
    Prompt 08 — Community story detail. Route /community/[slug].
 
-   Blocked on the same two decisions as prompt 07, asked 2026-08-17 and not
-   answered. Built, labelled, and deliberately absent from index.html.
+   Decision 1 DECIDED: merge, "One source, medium facet".
+   Decision 4 DECIDED: "Native, quoted" — no embeds.
 
-   Decision 1 barely touches this page: a merged `video` node and a
-   `community_center` node with a video render through the SAME template either
-   way, because the template is driven by which fields a record has, not by
-   which bundle it came from. All decision 1 changes here is one breadcrumb
-   label. The detail page is not really blocked; only the listing is.
-
-   Decision 4 does touch it — see ?s=social, and 08 §6 for the recommendation
-   that social posts should not get a detail route at all.
+   Neither changed this page's structure. Decision 1 barely touches it: a merged
+   `video` node and a `community_center` node with a video render through the
+   SAME template either way, because the template is driven by which fields a
+   record has, not by which bundle it came from. All it settled here is one
+   breadcrumb label. Decision 4 settles ?s=social as a native quoted render —
+   see 08 §6 for the standing recommendation that social posts should not get a
+   detail route at all.
 
    States, mirroring ?empty=1 on the expert profile:
      ?s=full | marta      video, transcript, body, named, takeaways
@@ -424,25 +423,25 @@ window.OV = {
 
 <main id="main">
 
-  <!-- ============ SPECULATIVE NOTICE ============ -->
+  <!-- ============ DATA NOTICE + design-time state switcher — page approved 2026-09-02 ============ -->
   <aside class="bg-ink-900 text-ink-100" aria-labelledby="spec-h">
     <div class="mx-auto max-w-[1240px] 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8 py-5
-                border-l-4 border-dashed border-ink-500">
+                border-l-4 border-ink-500">
       <p id="spec-h" class="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[.14em] text-ink-300">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
-        Speculative — not approved, not in the review index
+        Design approved — sample content only
       </p>
       <p class="mt-2.5 text-[15.5px] leading-relaxed text-ink-100 max-w-3xl">
-        Blocked on two unanswered client decisions. <strong class="font-semibold text-white">Decision 1
-        barely touches this page</strong> — a merged video node and a community record with a video render
-        through the same template either way, because the template follows the fields a record has, not the
-        bundle it came from. All it changes here is one breadcrumb label.
-        <strong class="font-semibold text-white">Decision 4 does touch it</strong>: see the social example.
+        Both open decisions were answered on 2026-09-02 — <strong class="font-semibold text-white">merged
+        sources with a medium facet</strong>, and <strong class="font-semibold text-white">native quoted
+        social posts, never embeds</strong>. Neither changed this template: it follows the fields a record
+        has, not the bundle it came from.
       </p>
       <p class="mt-2.5 text-[14px] leading-relaxed text-ink-400 max-w-3xl">
-        This storyteller is <strong class="font-semibold text-ink-200">fictional</strong>.
-        There are no photographs of people on this page by design — identity is initials in an accent tile,
-        which is the production fallback, and an anonymous record shows no name and no initials.
+        This storyteller is <strong class="font-semibold text-ink-200">fictional</strong> and must be
+        replaced with a real record before launch. There are no photographs of people on this page by
+        design — identity is initials in an accent tile, which is the production fallback, and an anonymous
+        record shows no name and no initials.
       </p>
       <nav class="mt-4 flex flex-wrap gap-2" aria-label="Story states">
         <a href="?s=full"    data-ov-state="full"    class="inline-flex items-center min-h-[38px] px-3.5 rounded-full text-[13.5px] font-semibold border">Full record</a>
@@ -960,7 +959,7 @@ window.OV = {
     window.OV.crumbs = [{ label:'Community', href:'onevoice-stories.mockup.html' }, { label:label }];
     var ol = document.querySelector('nav[aria-label="Breadcrumb"] ol li[aria-current="page"]');
     if (ol) ol.textContent = label;
-    document.title = 'SPECULATIVE — ' + s.title + ' | oneVoice';
+    document.title = s.title + ' | oneVoice';
 
     markStates();
   }

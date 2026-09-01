@@ -4,25 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>SPECULATIVE — Amyloidosis stories from our community | oneVoice</title>
+<title>Amyloidosis stories from our community | oneVoice</title>
 <script>
 /* ===========================================================================
-   ⚠ SPECULATIVE — NOT APPROVED WORK, NOT IN THE REVIEW INDEX
+   ✅ APPROVED 2026-09-02 — both open decisions answered by the client.
 
    Prompt 07 — Community stories listing. Route /community.
 
-   This page is blocked on two client decisions that were asked on 2026-08-17 and
-   not answered (00-SPEC.md §3, decisions 1 and 4). Per 21-NEXT-SESSION.md §2.3 it
-   is built, labelled speculative on the page, and deliberately NOT linked from
-   index.html. Reachable by direct URL only.
+   The two decisions asked on 2026-08-17 (00-SPEC.md §3, decisions 1 and 4) were
+   answered on 2026-09-02. Both landed on the as-built default, which was the
+   reversible option in each case, so no rebuild was needed — the page was
+   unlabelled and added to index.html, nothing structural changed.
 
      Decision 1 — merge `video` + `video_visuals` into `community_center`?
-       Built as: frontend union, medium as a derived facet.
-       Alternative viewable at ?merge=0 (separate sources, no medium facet).
+       DECIDED: YES — "One source, medium facet".
+       Frontend union, medium as a derived facet. ?merge=0 still renders the
+       rejected two-source alternative, for reference only.
 
      Decision 4 — do social posts become embeds?
-       Built as: native render, quoted with attribution, zero third-party requests.
-       Alternative viewable at ?embeds=1 (click-to-load embed cards).
+       DECIDED: NO — "Native, quoted".
+       Native render, quoted with attribution, zero third-party requests.
+       ?embeds=1 still renders the rejected embed alternative, for reference only.
+
+   The production port implements the decided branch and deletes the other.
 
    Source: `community_center` (205 published, 143 OAV) + `video` (7) +
    `video_visuals` (10) = 17 union nodes, NOT 33. 33 is the URL count in
@@ -314,71 +318,68 @@ window.OV = {
 
 <main id="main">
 
-  <!-- ============ SPECULATIVE NOTICE — the reason this page is not in the index ============ -->
+  <!-- ============ DATA NOTICE — the page is approved; the storytellers are not real ============ -->
   <aside class="bg-ink-900 text-ink-100" aria-labelledby="spec-h">
     <div class="mx-auto max-w-[1240px] 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8 py-5
-                border-l-4 border-dashed border-ink-500">
+                border-l-4 border-ink-500">
       <p id="spec-h" class="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[.14em] text-ink-300">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
-        Speculative — not approved, not in the review index
+        Design approved — sample content only
       </p>
       <p class="mt-2.5 text-[15.5px] leading-relaxed text-ink-100 max-w-3xl">
-        This page is blocked on <strong class="font-semibold text-white">two client decisions</strong> that
-        have not been answered. It was built so the decisions can be made by looking at a page rather than
-        at a spec, and it is deliberately not linked from the review index. Nothing here is signed off.
-      </p>
-      <p class="mt-2 text-[14px] leading-relaxed text-ink-400 max-w-3xl">
-        Every storyteller below is <strong class="font-semibold text-ink-200">fictional</strong>. No real
+        Every storyteller below is <strong class="font-semibold text-white">fictional</strong>. No real
         community record was available, and attributing an invented story to a real person would be a false
-        claim about that person. Only the Amyloidosis record count (143) has a documented source; the other
-        three communities are marked as unmeasured rather than presented as data.
+        claim about that person. Real records must replace these before this page goes anywhere near a
+        patient. Only the Amyloidosis record count (<span data-ov-cc>143</span>) has a documented source; the
+        other three communities are marked as unmeasured rather than presented as data.
       </p>
     </div>
   </aside>
 
-  <!-- ============ THE TWO OPEN DECISIONS — design-time band, switches the page ============ -->
+  <!-- ============ DECIDED BAND — was "the two open decisions"; both answered 2026-09-02 ============
+       Kept, rather than deleted, so a reviewer can still see the rejected alternative and why it lost.
+       The production port builds the decided branch only. ============================================ -->
   <section class="border-b border-ink-200 bg-ink-50" aria-labelledby="dec-h">
-    <div class="mx-auto max-w-[1240px] 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8 py-6">
+    <div class="mx-auto max-w-[1240px] 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8 py-5">
       <h2 id="dec-h" class="text-[12px] font-semibold uppercase tracking-[.14em] text-ink-500">
-        Open decisions — switch the page to compare</h2>
-      <div class="mt-4 grid gap-4 lg:grid-cols-2">
+        Decided 2026-09-02 — the rejected alternative is still viewable for reference</h2>
+      <div class="mt-3.5 grid gap-3 lg:grid-cols-2">
 
-        <div class="rounded-2xl bg-white border border-ink-200 p-5">
-          <p class="text-[13px] font-semibold text-ink-500">Decision 1</p>
-          <h3 class="mt-1 text-[17px] font-semibold leading-snug text-ink-900">
-            Do <code class="text-[15px] bg-ink-100 px-1.5 py-0.5 rounded">video</code> and
-            <code class="text-[15px] bg-ink-100 px-1.5 py-0.5 rounded">video_visuals</code> merge into
-            <code class="text-[15px] bg-ink-100 px-1.5 py-0.5 rounded">community_center</code>?</h3>
-          <p class="mt-2 text-[14.5px] leading-relaxed text-ink-600">
-            17 nodes site-wide — 7 plus 10 — against <strong class="font-semibold text-ink-800" data-ov-cc>143</strong>
-            community records in this community alone. Roughly a tenth of the merged set, and the brief&rsquo;s
-            &ldquo;33&rdquo; was a URL count, not a node count. Either way the number does not decide it:
-            what decides it is whether <code class="text-[13.5px]">video_visuals</code> holds diagrams rather
-            than personal stories. Diagrams belong under Learn, not here.
+        <div class="rounded-2xl bg-white border border-ink-200 px-5 py-4">
+          <p class="text-[13px] font-semibold text-ink-500">Decision 1 &middot; merge the video bundles</p>
+          <p class="mt-1.5 text-[14.5px] leading-relaxed text-ink-700">
+            <strong class="font-semibold text-ink-900">Chosen: one source, medium facet.</strong>
+            <code class="text-[13.5px] bg-ink-100 px-1.5 py-0.5 rounded">video</code> and
+            <code class="text-[13.5px] bg-ink-100 px-1.5 py-0.5 rounded">video_visuals</code> merge into the
+            community set, and medium becomes a derived facet. A facet can be hidden by config later; a
+            separate-sources build cannot gain one without a rebuild.
           </p>
-          <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Decision 1 view">
+          <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Decision 1 view">
             <a href="?merge=1" data-ov-tog="merge" data-val="1"
-               class="inline-flex items-center min-h-[40px] px-4 rounded-full text-[14.5px] font-semibold border">One source, medium facet</a>
+               class="inline-flex items-center min-h-[38px] px-4 rounded-full text-[14px] font-semibold border">One source, medium facet &mdash; chosen</a>
             <a href="?merge=0" data-ov-tog="merge" data-val="0"
-               class="inline-flex items-center min-h-[40px] px-4 rounded-full text-[14.5px] font-semibold border">Two sources, separate section</a>
+               class="inline-flex items-center min-h-[38px] px-4 rounded-full text-[14px] font-semibold border">Two sources &mdash; rejected</a>
           </div>
+          <p class="mt-2.5 text-[13px] leading-relaxed text-ink-500">
+            Still open, and separate from this: whether <code class="text-[12.5px]">video_visuals</code> holds
+            diagrams rather than personal stories. Diagrams belong under Learn, not here.
+          </p>
         </div>
 
-        <div class="rounded-2xl bg-white border border-ink-200 p-5">
-          <p class="text-[13px] font-semibold text-ink-500">Decision 4</p>
-          <h3 class="mt-1 text-[17px] font-semibold leading-snug text-ink-900">
-            Do social posts become embeds?</h3>
-          <p class="mt-2 text-[14.5px] leading-relaxed text-ink-600">
-            Native quoting costs no third-party request and keeps card geometry predictable. An embed is
-            a request from a page about one condition to a social network — the concern in
-            <span class="whitespace-nowrap">prompt 20</span>. Click-to-load is the middle option, and is
-            what the embed view below shows.
+        <div class="rounded-2xl bg-white border border-ink-200 px-5 py-4">
+          <p class="text-[13px] font-semibold text-ink-500">Decision 4 &middot; social posts</p>
+          <p class="mt-1.5 text-[14.5px] leading-relaxed text-ink-700">
+            <strong class="font-semibold text-ink-900">Chosen: native, quoted.</strong>
+            Social posts are rendered as our own cards with attribution, and cost no third-party request.
+            An embed is a request from a page about one condition to a social network &mdash; the concern in
+            <span class="whitespace-nowrap">prompt 20</span> &mdash; and it cannot be walked back once it has
+            set card geometry and page weight.
           </p>
-          <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Decision 4 view">
+          <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Decision 4 view">
             <a href="?embeds=0" data-ov-tog="embeds" data-val="0"
-               class="inline-flex items-center min-h-[40px] px-4 rounded-full text-[14.5px] font-semibold border">Native, quoted</a>
+               class="inline-flex items-center min-h-[38px] px-4 rounded-full text-[14px] font-semibold border">Native, quoted &mdash; chosen</a>
             <a href="?embeds=1" data-ov-tog="embeds" data-val="1"
-               class="inline-flex items-center min-h-[40px] px-4 rounded-full text-[14.5px] font-semibold border">Embed, click to load</a>
+               class="inline-flex items-center min-h-[38px] px-4 rounded-full text-[14px] font-semibold border">Embed, click to load &mdash; rejected</a>
           </div>
         </div>
       </div>
@@ -1020,7 +1021,7 @@ window.OV = {
     renderThemes();
     renderTags();
     apply();
-    document.title = 'SPECULATIVE — ' + t.name + ' stories from our community | oneVoice';
+    document.title = t.name + ' stories from our community | oneVoice';
   };
 
   document.addEventListener('DOMContentLoaded', function(){

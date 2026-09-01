@@ -509,7 +509,7 @@
           { label:'Community content', href:'#', d:'Everything members have shared, in one place.' },
           { label:'Social wall', href:'#', d:'The conversation as it happens.' },
           { label:'Financial assistance', href:'#', d:'Programs that help with the cost of care.' },
-          { label:'Events & sessions', href:'onevoice-sessions.mockup.html', d:'Live sessions, recorded if you cannot make it.' }
+          { label:'Events & sessions', href:'#', d:'Live sessions, recorded if you cannot make it.' }
         ], feat:'sessions' },
 
       { key:'experts', label:'Find an expert', href:'onevoice-experts.mockup.html',
@@ -1078,7 +1078,7 @@
         }
         if (kind === 'sessions' && t.sessions && t.sessions[0]) {
           var v = t.sessions[0];
-          return head('Next session', '<a href="onevoice-sessions.mockup.html" class="mt-2 flex gap-3 group">' +
+          return head('Next session', '<a href="#" class="mt-2 flex gap-3 group">' +
             '<span class="shrink-0 w-11 text-center rounded-lg border border-ink-200 py-1">' +
               '<span class="block text-[15px] font-semibold text-ink-900 tabular-nums">' + esc(v.dd) + '</span>' +
               '<span class="block text-[11px] uppercase tracking-wide text-ink-500">' + esc(v.mm) + '</span></span>' +
@@ -1322,8 +1322,6 @@
           { href:'onevoice-experts.mockup.html', label:'Experts' },
           { href:'onevoice-expert.mockup.html', label:'Profile' },
           { href:'onevoice-spotlight-series.mockup.html', label:'Spotlight' },
-          { href:'onevoice-sessions.mockup.html', label:'Sessions' },
-          { href:'onevoice-session.mockup.html', label:'Session' }
         ];
         var here = location.pathname.split('/').pop() || 'onevoice-homepage.mockup.html';
         bar.innerHTML = ORDER.map(function(s){
