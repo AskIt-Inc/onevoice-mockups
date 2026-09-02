@@ -1322,6 +1322,12 @@
           { href:'onevoice-experts.mockup.html', label:'Experts' },
           { href:'onevoice-expert.mockup.html', label:'Profile' },
           { href:'onevoice-spotlight-series.mockup.html', label:'Spotlight' },
+          /* Added 2026-09-02, when these five were approved — the bar reached only 6 of 11 pages. */
+          { href:'onevoice-learn.mockup.html', label:'Learn' },
+          { href:'onevoice-publications.mockup.html', label:'Papers' },
+          { href:'onevoice-learn-article.mockup.html', label:'Explainer' },
+          { href:'onevoice-stories.mockup.html', label:'Stories' },
+          { href:'onevoice-story.mockup.html', label:'Story' }
         ];
         var here = location.pathname.split('/').pop() || 'onevoice-homepage.mockup.html';
         bar.innerHTML = ORDER.map(function(s){
