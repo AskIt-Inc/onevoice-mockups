@@ -61,7 +61,7 @@
       <label for="wording">Program introduction</label><textarea id="wording" maxlength="600"></textarea>
       <button id="save-wording" type="button">Save wording</button></details></section>
     <section class="card"><h2>Directors, presenters and staff</h2><p>Keep the suggested team, add someone, or change their role.</p><div id="members"></div><button type="button" id="add-person">Add a team member</button></section>
-    <section class="card"><h2>Proposed calendar</h2><p>Open a session to review the presenter or ask for help.</p>
+    <section class="card" id="proposals" aria-labelledby="calendar-title"><h2 id="calendar-title">Proposed calendar</h2><p>Open a session to review the presenter or ask for help.</p>
       <div class="calendar-filters" role="group" aria-label="Show sessions">
         <button type="button" id="all" aria-pressed="true">All sessions <span class="filter-count" id="all-count" aria-hidden="true">3</span></button>
         <button type="button" id="open" aria-pressed="false">Needs your input <span class="filter-count" id="open-count" aria-hidden="true">0</span></button>
