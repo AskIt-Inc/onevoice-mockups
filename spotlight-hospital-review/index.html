@@ -45,11 +45,13 @@
       <details><summary>Review this section</summary><label for="highlight">Program highlight</label><textarea maxlength="400" id="highlight"></textarea>
       <label class="check"><input type="checkbox" id="study"> Show the sample clinic study on the microsite</label>
       <button id="save-sections" type="button">Save section changes</button></details></section>
+    <section class="card"><h2>Upcoming sessions</h2><details><summary>View the scheduled session</summary><p><strong>Preparing for a clinic visit</strong> · Saturday, March 4</p>
+      <label for="schedule-change">What should STTT change? (optional)</label><textarea id="schedule-change" maxlength="400"></textarea><button id="save-correction" type="button">Save change request</button></details></section>
     <section class="card"><h2>Preview your microsite</h2><p>The upcoming list shows sessions that already have an approved date.</p><button type="button" id="preview">Preview page content</button></section>
     <section class="card"><h2>Send your review</h2><p>You can leave a question for the team and still finish.</p>
       <button type="button" class="primary" id="submit">Send program for review</button></section>
   </div>
-  <section class="card" id="receipt" hidden><h2>Practice review complete</h2><p>In the live portal, the STTT team receives your submission. This example records the result only in this browser.</p><details><summary>Try the next step as STTT</summary><p>Review the hospital’s saved plan. Approving this practice plan opens the hospital’s presenter list.</p><button type="button" id="approve">Approve practice plan</button><p id="next-stage"></p><button type="button" id="roster" hidden>Confirm practice presenter list</button></details><button type="button" id="restart">Try again from the beginning</button></section>
+  <section class="card" id="receipt" hidden><h2>Practice review complete</h2><p>In the live portal, the STTT team receives your submission. This example records the result only in this browser.</p><details><summary>Try the next step as STTT</summary><p>Review the hospital’s saved plan. Approving this practice plan opens the hospital’s presenter list.</p><p id="staff-correction"></p><button type="button" id="approve">Approve practice plan</button><p id="next-stage"></p><button type="button" id="roster" hidden>Confirm practice presenter list</button></details><button type="button" id="restart">Try again from the beginning</button></section>
   <p role="status" id="status" aria-live="polite"></p>
   <p class="hint">This review uses fictional sessions and presenters. Use sample wording here. Hospital invitations and the real calendar are managed in the private STTT portal.</p>
   <noscript>Enable JavaScript to try the review.</noscript>
@@ -78,7 +80,7 @@
   const initial = 'Our hospital team welcomes patients and families to conversations about making the most of a clinic visit.';
   const key = 'spotlight-public-practice-v2';
   const byId = id => document.getElementById(id);
-  const defaults=()=>({wording:initial,choices:{},done:false,stage:0,own:[],team:[{name:'Jordan Lee',roles:['Director','Presenter'],category:'Cardiology'},{name:'Alex Park',roles:['Support staff'],category:'Nursing'}],highlight:'Meet the educators at our next family program.',study:true});
+  const defaults=()=>({wording:initial,choices:{},done:false,stage:0,own:[],correction:'',team:[{name:'Jordan Lee',roles:['Director','Presenter'],category:'Cardiology'},{name:'Alex Park',roles:['Support staff'],category:'Nursing'}],highlight:'Meet the educators at our next family program.',study:true});
   let model = defaults();
   try {
     const previous=JSON.parse(localStorage.getItem(key));
@@ -86,6 +88,7 @@
       model.wording=previous.wording.slice(0,600);
       if(Array.isArray(previous.own))model.own=previous.own.filter(s=>s && typeof s.id==='string' && typeof s.title==='string' && typeof s.date==='string' && typeof s.role==='string').slice(0,40);
       if(Array.isArray(previous.team))model.team=previous.team.filter(p=>p&&typeof p.name==='string'&&typeof p.category==='string'&&Array.isArray(p.roles)&&p.roles.every(r=>['Director','Presenter','Support staff'].includes(r))).slice(0,60);
+      if(typeof previous.correction==='string')model.correction=previous.correction.slice(0,400);
       if(typeof previous.highlight==='string')model.highlight=previous.highlight.slice(0,400);
       if(typeof previous.study==='boolean')model.study=previous.study;
       model.stage=[1,2].includes(previous.stage)?previous.stage:0;
@@ -128,6 +131,7 @@
     byId('page-title').textContent=model.done?'Thank you for your review':'Review your program';
     byId('workspace').hidden=model.done;byId('receipt').hidden=!model.done;
     byId('summary').textContent=model.wording;byId('wording').value=model.wording;
+    byId('schedule-change').value=model.correction;byId('staff-correction').textContent=model.correction?'Requested change to the scheduled session: '+model.correction:'';
     byId('highlight').value=model.highlight;byId('study').checked=model.study;renderTeam();renderStage();renderList();
   }
   let personIndex=-1;
@@ -159,6 +163,7 @@
   byId('add-session').onclick=()=>{byId('own-form').reset();byId('own-session').showModal();};
   byId('own-form').onsubmit=e=>{e.preventDefault();const title=byId('own-topic').value.trim();if(!title)return;
     model.own.push({id:'own-'+crypto.randomUUID(),title,role:byId('own-presenter').value.trim(),date:byId('own-date').value||'Date to be arranged'});onlyOpen=false;byId('own-session').close();renderList();save('Your session was added.');};
+  byId('save-correction').onclick=()=>{model.correction=byId('schedule-change').value.trim();save(model.correction?'Scheduled session change saved for STTT.':'Change request removed.');};
   byId('save-sections').onclick=()=>{model.highlight=byId('highlight').value.trim();model.study=byId('study').checked;save('Section changes saved.');};
   byId('preview').onclick=()=>{byId('preview-copy').textContent=model.wording;byId('preview-team').replaceChildren(...model.team.map(p=>{const li=document.createElement('li');li.textContent=p.name+' · '+p.roles.join(', ')+(p.category?' · '+p.category:'');return li;}));byId('preview-highlight').textContent=model.highlight;byId('preview-study').textContent=model.study?'Example Hospital clinic study':'No studies selected.';byId('preview-dialog').showModal();};
   function renderStage(){byId('approve').hidden=model.stage>0;byId('roster').hidden=model.stage!==1;byId('next-stage').textContent=model.stage===1?'The hospital can now confirm these presenters: '+model.team.filter(p=>p.roles.includes('Presenter')).map(p=>p.name).join(', '):model.stage===2?'Practice roster submitted. In the live workflow, STTT reviews the list and chooses whom to invite.':'';}
