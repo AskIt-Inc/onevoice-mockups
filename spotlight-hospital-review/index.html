@@ -25,6 +25,29 @@
     input[type=radio]{width:1.15rem;height:1.15rem;accent-color:var(--teal)}[role=status]{color:#21595a}#status:empty{display:none}.hint{color:#486363;font-size:.94rem}
     [hidden]{display:none!important}@media(max-width:27rem){.actions button{flex:1 1 100%}main{padding:1.25rem .85rem}.card{border-radius:.7rem}}
     dialog input:not([type=radio]):not([type=checkbox]){display:block;width:100%;min-height:44px;padding:.5rem;border:1px solid #809996;border-radius:.4rem;font:inherit;margin:.2rem 0 .8rem}.check{display:flex;gap:.7rem;align-items:center;margin:1rem 0}.team-line{display:flex;justify-content:space-between;align-items:center;gap:.7rem}.team-line>span{overflow-wrap:anywhere}.card details{margin:.6rem 0}.card>button{margin-top:.45rem}dialog form{margin:0}
+.calendar-filters {
+  display:inline-grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  width:min(100%,24rem); gap:.2rem; margin:.5rem 0 1.25rem; padding:.25rem;
+  background:#edf3f3; border:1px solid #cedada; border-radius:.9rem;
+}
+.calendar-filters button {
+  display:inline-flex; align-items:center; justify-content:center; line-height:1.3;
+  min-width:0; min-height:46px; gap:.45rem; padding:.45rem .55rem; border:0;
+  border-radius:.65rem; background:transparent; color:#35545a; font-size:.92rem;
+}
+.calendar-filters button:hover { background:#e0ebea }
+.calendar-filters button[aria-pressed=true] {
+  background:#12565c; color:#fff; box-shadow:0 1px 3px #10383c26;
+}
+.filter-count {
+  display:inline-grid; place-items:center; flex:none; min-width:1.45rem; min-height:1.45rem;
+  padding:0 .3rem; border-radius:.45rem; background:#d8e5e4; color:#314f54;
+  font-size:.8rem; font-weight:700; line-height:1; font-variant-numeric:tabular-nums;
+}
+.calendar-filters [aria-pressed=true] .filter-count { background:#ffffff29; color:white }
+@media (forced-colors:active) {
+  .calendar-filters button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
   </style>
 </head>
 <body>
@@ -39,7 +62,10 @@
       <button id="save-wording" type="button">Save wording</button></details></section>
     <section class="card"><h2>Directors, presenters and staff</h2><p>Keep the suggested team, add someone, or change their role.</p><div id="members"></div><button type="button" id="add-person">Add a team member</button></section>
     <section class="card"><h2>Proposed calendar</h2><p>Open a session to review the presenter or ask for help.</p>
-      <div class="actions" aria-label="Show sessions"><button type="button" id="all" aria-pressed="true">All sessions (3)</button><button type="button" id="open" aria-pressed="false">Needs your input</button></div>
+      <div class="calendar-filters" role="group" aria-label="Show sessions">
+        <button type="button" id="all" aria-pressed="true">All sessions <span class="filter-count" id="all-count" aria-hidden="true">3</span></button>
+        <button type="button" id="open" aria-pressed="false">Needs your input <span class="filter-count" id="open-count" aria-hidden="true">0</span></button>
+      </div>
       <div id="sessions"></div><button class="outline" type="button" id="add-session">Add a session</button></section>
     <section class="card"><h2>Highlights and clinical trials</h2>
       <details><summary>Review this section</summary><label for="highlight">Program highlight</label><textarea maxlength="400" id="highlight"></textarea>
@@ -104,10 +130,10 @@
   }
   function needsInput(item) {return !item.role && !model.choices[item.id];}
   function renderList() {
-    const calendar=[...samples,...model.own];const count=calendar.filter(needsInput).length;byId('all').textContent='All sessions ('+calendar.length+')';
+    const calendar=[...samples,...model.own];const count=calendar.filter(needsInput).length;byId('all-count').textContent=String(calendar.length);byId('all').setAttribute('aria-label','All sessions ('+calendar.length+')');
     byId('all').setAttribute('aria-pressed',String(!onlyOpen));
     byId('open').setAttribute('aria-pressed',String(onlyOpen));
-    byId('open').textContent='Needs your input ('+count+')';
+    byId('open-count').textContent=String(count);byId('open').setAttribute('aria-label','Needs your input ('+count+')');
     const container=byId('sessions');container.replaceChildren();
     const items=onlyOpen?calendar.filter(needsInput):calendar;
     for(const item of items){
